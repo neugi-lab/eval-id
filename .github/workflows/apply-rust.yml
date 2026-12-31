@@ -1,0 +1,64 @@
+name: apply-rust
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-rust.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: apply-rust
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract Rust tarball, test, commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f eval-id-rust.tar.gz ]; then echo 'tarball missing, nothing to do'; exit 0; fi
+          echo '=== tar contents ==='
+          tar -tzf eval-id-rust.tar.gz | tee /tmp/list.txt
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' /tmp/list.txt; then echo 'unsafe path in tarball'; exit 1; fi
+          rm -rf /tmp/extract && mkdir -p /tmp/extract
+          tar -xzf eval-id-rust.tar.gz -C /tmp/extract
+          SRC=/tmp/extract
+          if [ ! -f "$SRC/Cargo.toml" ]; then
+            inner=$(find /tmp/extract -mindepth 2 -maxdepth 2 -name Cargo.toml | head -n1 || true)
+            if [ -n "$inner" ]; then SRC=$(dirname "$inner"); fi
+          fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          if [ -d "$SRC/.github/workflows" ]; then
+            echo '=== workflows in tarball (will recreate via UI, token cannot push workflow files) ==='
+            for f in "$SRC"/.github/workflows/*; do echo "--- $f"; cat "$f"; done
+            rm -rf "$SRC/.github/workflows"
+          fi
+          cp -a "$SRC"/. .
+          rm -f eval-id-rust.tar.gz run_eval.py
+          find . -path ./.git -prune -o -type f -name '*.py' -print -delete
+          find . -path ./.git -prune -o -type d -name __pycache__ -print -exec rm -rf {} + 2>/dev/null || true
+          echo "py count: $(find . -path ./.git -prune -o -type f -name '*.py' -print | wc -l)"
+          ls -la
+          grep -nEi 'founder|july 2025|badge|ci\.yml|neon|39ff14|00ff' README.md | head -n 50 || true
+          cargo test --release
+          if [ -f reproduce.sh ]; then
+            echo '=== reproduce.sh ==='; cat reproduce.sh
+            if grep -Eq 'curl|wget|python|pip|sudo|apt-get|npm|eval |base64|rm -rf /' reproduce.sh; then
+              echo 'reproduce.sh dinilai tidak aman, dilewati'
+            else
+              bash reproduce.sh
+            fi
+          fi
+          rm -rf target
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          echo "staged py: $(git diff --cached --name-only | grep -c '\.py$' || true)"
+          if git diff --cached --quiet; then echo 'no changes'; exit 0; fi
+          git commit -m 'feat: replace Python scorer with Rust crate'
+          git push origin HEAD:main
+          git rev-parse HEAD
