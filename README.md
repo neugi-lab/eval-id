@@ -17,7 +17,9 @@ size_categories:
   - n<1K
 ---
 
-# EVAL-ID
+# NeuGI EVAL-ID
+
+By [NeuGI](https://neugi.com), Jakarta. Private, offline Indonesian AI.
 
 ### Can a small model do Indonesian office work, in the Indonesian the office actually speaks?
 
@@ -120,17 +122,17 @@ NeuGI, Jakarta. A small AI research lab building private, offline Indonesian
 AI for the cheap laptop already on the desk: data stays in the office, the
 model speaks the register the office speaks. Related public work:
 `neugi-com/smar-zero`, `neugi-com/swarai-asr`, `neugi-com/swarai-asr-nano` on
-Hugging Face, and neugi.com.
+Hugging Face, and [neugi.com](https://neugi.com).
 
 ## What is not proven
 
 | Problem | Solution | Owner | Expiry |
 |---|---|---|---|
-| Seed tasks exist, no full baseline run yet | Run Atom, SMAR Zero, TinyASR, Whisper tiny on frozen manifests, publish raw outputs and failures | Reto (technical), Leto (coordination) | January 2027, Month 1 milestone |
-| No Jaksel, code-switch, or noisy ASR data with consent | Record a consented dictation set with consent templates, score per condition | Reto with funded annotators | Month 1 to 2 |
-| Human adjudication not staffed | Two blind annotators per register, agreement published | Leto | With first full run |
-| Held-out reserve set not authored | Author reserve in the same schema, rotate after each round | Reto | Before first scored round |
-| Physical-device numbers do not exist yet | Validate on a real low-end Android phone, airplane mode, phone microphone | Reto, Beto | Month 1 milestone |
+| Seed tasks exist, no full baseline run yet | Run Atom, SMAR Zero, TinyASR, Whisper tiny on frozen manifests, publish raw outputs and failures | NeuGI team | January 2027, Month 1 milestone |
+| No Jaksel, code-switch, or noisy ASR data with consent | Record a consented dictation set with consent templates, score per condition | NeuGI team | Month 1 to 2 |
+| Human adjudication not staffed | Two blind annotators per register, agreement published | NeuGI team | With first full run |
+| Held-out reserve set not authored | Author reserve in the same schema, rotate after each round | NeuGI team | Before first scored round |
+| Physical-device numbers do not exist yet | Validate on a real low-end Android phone, airplane mode, phone microphone | NeuGI team | Month 1 milestone |
 
 Self-score as an outside reader, 31 Dec 2026: **6.5/10.** Protocol, schema,
 scorer, and seed are real and runnable today with zero downloads, and every
@@ -139,3 +141,11 @@ quality: the full run, the reserve set, consented speech data, and human
 adjudication are still ahead, and the one letter task we ran on our own model
 failed in public. The score rises when the Month 1 table lands with failures
 included.
+
+Part of the NeuGI ship ecosystem: private, local-first Indonesian AI
+that runs on the hardware people already own. Data stays in the
+building.
+
+Built by NeuGI, Jakarta, since July 2025. Founder/CEO: Rangga Prayoga
+Hermawan, rangga@neugi.com. More at [neugi.com](https://neugi.com).
+Identity: navy `#070d1f`, orange `#ff7a1a`, bone `#f5f0e6`.
