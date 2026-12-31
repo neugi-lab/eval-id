@@ -19,15 +19,15 @@ failures published next to the scores.
 |---|---|
 | `EVAL-ID.md` | This protocol |
 | `seed_tasks.jsonl` | 30 public seed tasks, 10 per register, SHA-256 `b0324fcca1723a8810121213653b170d094bdf13b36b020f7711def1e102e686` |
-| `run_eval.py` | Scorer, Python standard library only, no downloads, no network. SHA-256 `56b21a44bdf5ab993d666e592bfd63992e074bb4a9bb870c9f913a237f2be5a1` |
+| `src/main.rs` | Scorer in Rust, standard library only, zero dependencies, no downloads, no network |
 | `sample_predictions_atom_proven.jsonl` | Two verbatim SMAR Atom outputs from the 30 Dec 2026 bench, scorer smoke test only |
 
 Run it:
 
 ```bash
-python3 run_eval.py check seed_tasks.jsonl
-python3 run_eval.py score seed_tasks.jsonl predictions.jsonl
-python3 run_eval.py wer references.jsonl hypotheses.jsonl
+cargo run --release -- check seed_tasks.jsonl
+cargo run --release -- score seed_tasks.jsonl predictions.jsonl
+cargo run --release -- wer references.jsonl hypotheses.jsonl
 ```
 
 Verified 31 Dec 2026: schema check passes (30 tasks, 10 formal_id,
@@ -87,7 +87,7 @@ state. A number without that row does not enter the table.
    unless the task needs more, stated per run.
 3. Three runs per task on the reference profile (2 CPU threads, the
    Atom bench profile), median reported, all three raw outputs kept.
-4. Score with `run_eval.py`: a task passes only if every required
+4. Score with `src/main.rs`: a task passes only if every required
    element is present, no forbidden element appears, every expected
    number appears (Indonesian thousand separators understood, so
    Rp1.076.530 parses as 1076530), and the word limit holds.
@@ -121,7 +121,7 @@ plainly in section 7.
 - Conditions to add beyond clean read speech: Jaksel dictation,
   code-switched dictation, office noise, phone microphone at arm's
   length. None of these has a NeuGI number today.
-- `run_eval.py wer` computes corpus WER from reference and hypothesis
+- `cargo run --release -- wer` computes corpus WER from reference and hypothesis
   JSONL. Normalization is lowercase plus punctuation stripping,
   recorded here so reruns match. Inverse text normalization (spoken
   numbers to digits) is scored as a separate column, never folded
@@ -190,11 +190,11 @@ Physical-device validation is a funded milestone, not a claim today.
 
 | Problem | Solution | Owner | Expiry |
 |---|---|---|---|
-| Seed tasks exist, no full baseline run yet | Run Atom, SMAR Zero, TinyASR, Whisper tiny on frozen manifests, publish raw outputs and failures | Reto (technical), Leto (coordination) | January 2027, Month 1 grant milestone |
-| No Jaksel, code-switch, or noisy ASR data with consent | Record consented dictation set with consent templates, score per condition | Reto with grant-funded annotators | Month 1 to 2 of grant |
-| Human adjudication not staffed | Two blind annotators per register, agreement published | Leto | With first full run |
-| Held-out reserve set not authored | Author reserve in same schema, rotate after each round | Reto | Before first scored round |
-| Public release of this package not done | Release seed, scorer, and this protocol together, license confirmed | Oto verdict, Rangga gate for model weights | Before Sentient submit |
+| Seed tasks exist, no full baseline run yet | Run Atom, SMAR Zero, TinyASR, Whisper tiny on frozen manifests, publish raw outputs and failures | NeuGI team | January 2027, Month 1 grant milestone |
+| No Jaksel, code-switch, or noisy ASR data with consent | Record consented dictation set with consent templates, score per condition | NeuGI team with grant-funded annotators | Month 1 to 2 of grant |
+| Human adjudication not staffed | Two blind annotators per register, agreement published | NeuGI team | With first full run |
+| Held-out reserve set not authored | Author reserve in same schema, rotate after each round | NeuGI team | Before first scored round |
+| Public release of this package not done | Release seed, scorer, and this protocol together, license confirmed | NeuGI team verdict, founder gate for model weights | Before Sentient submit |
 
 ## 9. Outsider score
 

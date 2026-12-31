@@ -14,7 +14,7 @@ document, extract a table, refusal boundary (do not invent a password or a
 phone number that is not in the document), and rewrite across registers.
 Arithmetic appears twice per register, invoice and stock, for 6 of 30 tasks.
 The other eight categories appear 3 times each. Verified by
-`python3 run_eval.py check data/seed_tasks.jsonl` on 31 Dec 2026.
+`cargo run --release -- check data/seed_tasks.jsonl` on 31 Dec 2026.
 
 ## Provenance
 
@@ -75,7 +75,7 @@ Predictions are one JSON object per line: `id`, `output`, plus optional
 
 Apache License 2.0 for the seed tasks, scorer, and documents in this package,
 full text in `LICENSE`. Status: proposed by the package authors, final
-license call sits with the release gate (Oto verdict, Rangga gate for model
+license call sits with the release gate (NeuGI team verdict, founder gate for model
 weights, PROTOCOL.md section 8). Model weights are not in this package and
 carry their own licenses: SMAR Zero Apache 2.0, Whisper tiny MIT, TinyASR
 GPL-3.0 benchmark only and never bundled.
@@ -98,7 +98,7 @@ GPL-3.0 benchmark only and never bundled.
 
 ## Maintenance
 
-Owner: Reto (technical), Leto (coordination), Oto (verdict). Expiry for the
+Owner: NeuGI team. Expiry for the
 first full baseline run and reserve set: January 2027, Month 1 milestone.
 Changes to seed tasks require a new manifest hash in `MANIFEST.sha256` and a
 note in `PROTOCOL.md`; scores across different manifest hashes are not

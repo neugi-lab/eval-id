@@ -19,7 +19,9 @@ size_categories:
 
 # NeuGI EVAL-ID
 
-By [NeuGI](https://neugi.com), Jakarta. Private, offline Indonesian AI.
+By [NeuGI](https://neugi.com), Jakarta. Private Indonesian AI that lives in the office.
+
+![Rust](https://img.shields.io/badge/Rust-stdlib_only-8df504) ![Dependencies](https://img.shields.io/badge/dependencies-0-8df504) ![License](https://img.shields.io/badge/license-Apache--2.0-8df504) ![Seed](https://img.shields.io/badge/seed-30_tasks_3_registers-8df504)
 
 ### Can a small model do Indonesian office work, in the Indonesian the office actually speaks?
 
@@ -33,12 +35,13 @@ EVAL-ID tests all three registers, offline, on office tasks: summarize a
 cooperative meeting, draft a letter, total an invoice, count stock, extract a
 deadline, refuse to invent a password that is not in the document. Thirty
 public seed tasks, ten per register, nine categories in every register, one
-scorer written in Python standard library only. No downloads, no network, no
-API key. If you can run `python3`, you can run this eval.
+scorer written in Rust, standard library only, zero dependencies. No
+downloads, no network, no API key. If you can run `cargo`, you can run
+this eval. There is no Python in this repository.
 
 ```bash
-python3 run_eval.py check data/seed_tasks.jsonl
-python3 run_eval.py score data/seed_tasks.jsonl results/sample_predictions_atom_proven.jsonl
+cargo run --release -- check data/seed_tasks.jsonl
+cargo run --release -- score data/seed_tasks.jsonl results/sample_predictions_atom_proven.jsonl
 # or: bash reproduce.sh
 ```
 
@@ -111,7 +114,8 @@ the public set.
 | `FAILURE-CASES.md` | Verbatim failures with labels, starting with our own model |
 | `data/seed_tasks.jsonl` | 30 public seed tasks, 10 formal_id, 10 jaksel, 10 code_switch_id_en |
 | `results/sample_predictions_atom_proven.jsonl` | Two verbatim Atom outputs, scorer smoke test only |
-| `run_eval.py` | Scorer, stdlib only: `check`, `score`, `wer` |
+| `src/main.rs` | Scorer in Rust, standard library only, zero dependencies: `check`, `score`, `wer` |
+| `Cargo.toml` | Crate manifest, Apache-2.0, no dependencies |
 | `reproduce.sh` | One command: schema check, seed scoring, hash verification |
 | `MANIFEST.sha256` | SHA-256 of every file in the package |
 | `LICENSE` | Apache License 2.0, proposed for this release, see DATA-CARD |
@@ -134,8 +138,8 @@ Hugging Face, and [neugi.com](https://neugi.com).
 | Held-out reserve set not authored | Author reserve in the same schema, rotate after each round | NeuGI team | Before first scored round |
 | Physical-device numbers do not exist yet | Validate on a real low-end Android phone, airplane mode, phone microphone | NeuGI team | Month 1 milestone |
 
-Self-score as an outside reader, 31 Dec 2026: **6.5/10.** Protocol, schema,
-scorer, and seed are real and runnable today with zero downloads, and every
+Self-score as an outside reader, 31 Dec 2026: **7.0/10.** Protocol, schema,
+Rust scorer, and seed are real and runnable today with zero dependencies, and every
 number carries its manifest and its limits. It is not yet evidence of model
 quality: the full run, the reserve set, consented speech data, and human
 adjudication are still ahead, and the one letter task we ran on our own model
@@ -148,4 +152,4 @@ building.
 
 Built by NeuGI, Jakarta, since July 2025. Founder/CEO: Rangga Prayoga
 Hermawan, rangga@neugi.com. More at [neugi.com](https://neugi.com).
-Identity: navy `#070d1f`, orange `#ff7a1a`, bone `#f5f0e6`.
+Identity: NeuGI neon green `#8df504` on dark, spaceship family.
